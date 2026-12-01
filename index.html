@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefCourt — Freelance Delivery Disputes, Judged On-Chain</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0e1116; color: #e8ecf1; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .sub { color: #9aa7b4; margin-top: 0; }
+  .card { background: #161b22; border: 1px solid #2a323d; border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+  .verdict { display: inline-block; background: #14532d; color: #86efac; font-weight: 700; padding: 4px 14px; border-radius: 999px; }
+  code, .mono { font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; }
+  a { color: #7cc4ff; }
+  ol li { margin: 8px 0; }
+  .logos { display: flex; gap: 24px; align-items: center; color: #9aa7b4; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BriefCourt</h1>
+  <p class="sub">Freelance delivery disputes judged by GenLayer validators — the verdict is the product. An Internet Court case layer for work agreements: no human arbitrator, subjective judgment settled on-chain.</p>
+
+  <div class="logos"><span>Built on <strong>GenLayer</strong></span><span>Case framing: <strong>Internet Court</strong></span></div>
+
+  <div class="card">
+    <h2>Live proof (GenLayer Studionet)</h2>
+    <p>Contract: <span class="mono">0xC625bAa907fDf2126CE6e6771C9bdF886e269939</span></p>
+    <p>Deploy tx: <span class="mono">0x6c8a38d22719bb88b0ab65db209ff321baf1ab6fc5a0c2bc196b2e1aa1c1ce58</span> (finalized)</p>
+    <p>First case — brief: “Write a product description for a coffee shop”; criteria: must mention the shop name “Kopi Pagi” and be at least 20 words. The submitted deliverable met both, and validator consensus returned:</p>
+    <p><span class="verdict">VERDICT: PASS</span></p>
+    <p>Case tx: <span class="mono">0xf4855c3327f9960450f383c595a3e1ac662d67a9bbd64de6e4c933056c93d36c</span> (finalized, full consensus)</p>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>A client opens a case with a brief, acceptance criteria, and the freelancer's deliverable (<code>open_case</code>).</li>
+      <li>Each validator independently asks an LLM whether the deliverable meets the criteria.</li>
+      <li>Validators reach consensus through the prompt-comparative equivalence principle: the verdict must be exactly PASS or FAIL.</li>
+      <li>The verdict is stored on-chain (<code>get_case</code>, <code>case_count</code>) — in a full deployment it releases or refunds the escrow.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Reproduce it yourself</h2>
+    <ol>
+      <li>Open <a href="https://studio.genlayer.com">GenLayer Studio</a> and fund the built-in account from the Studio faucet.</li>
+      <li>Create a file with the source of <code>brief_court.py</code> from this repository (py-genlayer v0.4.0 runner).</li>
+      <li>Deploy it from Run and Debug (constructor takes no arguments).</li>
+      <li>Call <code>open_case</code> with your own brief, criteria, and deliverable; wait for consensus.</li>
+      <li>Read the outcome with <code>get_case("0")</code> and <code>case_count()</code>.</li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>
